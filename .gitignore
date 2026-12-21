@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+.venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+*.csv
+!tests/fixtures/*.csv
+*.parquet

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "versioned-data-publisher"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [ "fastapi>=0.115", "psycopg[binary]>=3.2", "pyjwt[crypto]>=2.9", "sqlalchemy>=2.0", "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["httpx2", "pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends"]
