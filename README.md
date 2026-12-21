@@ -13,6 +13,12 @@ trail. All data here is invented.
   an older period beyond the new end date is refused.
 - The audit event is written in the same transaction as the change.
 
+## In the database
+- `decide_version` approves or rejects: it locks, checks, closes or retires older versions and writes the audit
+  events. The application calls it, so the rules also hold for other callers.
+- `published_as_of(dataset, day)` returns what was in force on a day (`GET /datasets/{id}/published?as_of=`).
+- The application role can still update tables directly; the function is not yet the only way to write.
+
 ## Run
 ```bash
 make setup lint test

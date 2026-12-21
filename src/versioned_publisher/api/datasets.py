@@ -116,6 +116,14 @@ def create_app(engine: Engine, verifier: TokenVerifier, zone: str = "UTC") -> Fa
             for v in s.scalars(query)
         ]
 
+    @app.get("/datasets/{dataset_id}/published")
+    def published(
+        dataset_id: int, as_of: date | None = None,
+        user: User = Depends(current_user), s: Session = Depends(session),
+    ):
+        day = as_of or business_date(datetime.now(UTC), zone)
+        return workflow.published_as_of(s, user, dataset_id, day)
+
     @app.get("/datasets/{dataset_id}/audit")
     def audit(dataset_id: int, user: User = Depends(current_user), s: Session = Depends(session)):
         require(user, "view")
